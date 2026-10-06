@@ -1,6 +1,6 @@
 # Sources de photos et métadonnées
 
-[English](Photo-sources) | **Français**
+**Français** | [English](Photo-sources)
 
 Un projet peut contenir plusieurs sources de photos indépendantes. Les types actuellement disponibles sont les dossiers locaux et les albums Synology Photos.
 
@@ -18,7 +18,7 @@ L’application traite les sources actives les unes après les autres. L’éche
 
 ## Dossiers locaux
 
-Les sources locales analysent les fichiers JPEG et PNG. Le parcours des sous-dossiers se règle séparément pour chaque source. Changer le chemin ou cette option ne modifie aucun fichier.
+Les sources locales analysent les fichiers JPEG et PNG. Le parcours des sous-dossiers se règle séparément pour chaque source. L’ajout d’un dossier et le changement du parcours récursif déclenchent une analyse. Après une modification du chemin, lancez **Analyser les sources**. Aucun de ces réglages ne modifie les fichiers.
 
 Lorsque la taille et la date de modification d’un fichier n’ont pas changé, l’analyse enregistrée est réutilisée. Les fichiers disparus après une analyse complète sont marqués absents ; l’arrêt d’une analyse ne marque pas les fichiers non parcourus comme absents.
 
@@ -34,6 +34,12 @@ Reconnecter le même NAS et le même album attache une session sans actualiser l
 
 Synology Photos repose sur une API privée qui peut varier selon les versions de DSM ou de Photos. La compatibilité de connexion se limite donc au comportement implémenté et testé par l’adaptateur actuel.
 
+## Analyser ou synchroniser
+
+**Analyser les sources** analyse les dossiers locaux et recalcule les métadonnées des instantanés distants déjà enregistrés. **Synchroniser les sources** actualise aussi la liste des photos distantes avant de recalculer leurs métadonnées.
+
+L’annulation est prise en compte entre les étapes ; un import distant en cours ne s’interrompt pas au milieu de son instantané.
+
 ## Politique de métadonnées
 
 Chaque source propose des choix pour la date, les coordonnées GPS et le lieu effectifs selon les candidats qu’elle fournit :
@@ -45,10 +51,22 @@ Chaque source propose des choix pour la date, les coordonnées GPS et le lieu ef
 
 Changer une politique recalcule les valeurs effectives à partir des candidats enregistrés ; les autres candidats et les corrections manuelles ne sont pas supprimés.
 
-Lorsque Nominatim est activé, les coordonnées GPS sont envoyées sur Internet au service OpenStreetMap Nominatim configuré afin d’obtenir des informations géographiques. Aucune requête Nominatim n’est envoyée si l’option est désactivée. Les résultats sont mis en cache dans le projet et une position voisine déjà résolue peut être réutilisée.
+Lorsque Nominatim est activé, les coordonnées GPS sont envoyées sur Internet au service OpenStreetMap Nominatim configuré afin d’obtenir des informations géographiques. L’option est activée par défaut pour les dossiers locaux et désactivée pour Synology. La désactiver empêche l’enrichissement automatique pendant l’analyse, mais **enregistrer ou restaurer des coordonnées GPS dans l’éditeur déclenche encore un géocodage**, indépendamment de cette option. Les résultats sont mis en cache dans le projet et une position voisine déjà résolue peut être réutilisée.
 
-## Valeurs importées et valeurs éditoriales
+Les dates EXIF sont cherchées dans l’ordre `DateTimeOriginal`, `DateTimeDigitized`, puis `DateTime`. Les noms de fichiers reconnus peuvent fournir une date de repli ; la date de modification du fichier n’est pas une date de prise de vue.
 
-Les métadonnées de la source et les choix de l’utilisateur sont volontairement séparés. Un lieu ou une description importés restent disponibles comme candidats. Le texte de lieu et la légende visibles dans l’album final sont des valeurs éditoriales qui peuvent être corrigées sans modifier la source ni le candidat importé.
+La préférence de date utilise les autres candidats en repli : EXIF → fournisseur → nom de fichier ; fournisseur → EXIF → nom de fichier ; nom de fichier → EXIF → fournisseur. Le GPS peut aussi utiliser l’autre candidat disponible.
 
-Voir [Fonctions avancées](Advanced-usage-fr) pour les états d’utilisation des photos et la maintenance en ligne de commande.
+Dans l’éditeur d’une photo, vous pouvez corriger la date ou les coordonnées GPS, puis restaurer les valeurs automatiques. Le GPS accepte un point ou une virgule décimale, une latitude de −90 à 90 et une longitude de −180 à 180. Vider les deux champs supprime les coordonnées effectives.
+
+## Utilisation d’une photo
+
+Chaque photo présente et issue d’une source active possède l’un des trois états suivants :
+
+- **Dans le corps de l’album** : la photo participe aux pages photo chronologiques et reste disponible pour les templates.
+- **Hors corps, disponible aux modèles** : la photo est absente des pages photo ordinaires, mais reste sélectionnable par les templates travaillant sur l’ensemble de l’album, notamment les couvertures.
+- **Désactivée** : la photo est exclue du corps et du jeu de photos fourni aux templates.
+
+Cet état est indépendant de l’activation de la source et de l’état de fichier manquant. Il est conservé pendant les actualisations.
+
+Pour corriger les textes de lieu et les légendes, voir [Utilisation](User-guide-fr). Pour les commandes de maintenance, voir [Fonctions avancées](Advanced-usage-fr).

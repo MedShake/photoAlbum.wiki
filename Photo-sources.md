@@ -1,6 +1,6 @@
 # Photo sources and metadata
 
-**English** | [Français](Photo-sources-fr)
+[Français](Photo-sources-fr) | **English**
 
 A project can contain several independent photo sources. The current source types are local folders and Synology Photos albums.
 
@@ -18,7 +18,7 @@ The application processes active sources sequentially. A failure in one source d
 
 ## Local folders
 
-Local sources scan JPEG and PNG files. Recursive scanning is configured per source. Changing the folder path or recursive option does not modify the files.
+Local sources scan JPEG and PNG files. Recursive scanning is configured per source. Adding a folder or changing the recursive option starts a scan. After editing the folder path, run **Analyze sources**. None of these settings changes source files.
 
 When a file has not changed in size or modification time, the stored analysis is reused. Files that disappear from a completed scan are marked missing; a cancelled scan does not mark unvisited files as missing.
 
@@ -34,6 +34,12 @@ Reconnecting the same NAS and album attaches a session without refreshing the sn
 
 Synology Photos uses a private API that may vary between DSM or Photos versions. Connection compatibility is therefore limited to the behavior implemented and tested in the current adapter.
 
+## Analyze or synchronize
+
+**Analyze sources** scans local folders and recomputes metadata from saved remote snapshots. **Synchronize sources** also refreshes the remote photo list before recomputing metadata.
+
+Cancellation is checked between stages; a remote import already in progress is not interrupted halfway through its snapshot.
+
 ## Metadata policy
 
 Each source exposes choices for the effective date, GPS coordinates and location according to the candidates it provides:
@@ -45,10 +51,22 @@ Each source exposes choices for the effective date, GPS coordinates and location
 
 Changing a policy recomputes effective values from stored candidates; it does not discard the alternatives or manual corrections.
 
-When Nominatim is enabled, GPS coordinates are sent over the Internet to the configured OpenStreetMap Nominatim service to retrieve geographic information. No Nominatim request is made when the option is disabled. Results are cached in the project and nearby cached positions may be reused.
+When Nominatim is enabled, GPS coordinates are sent over the Internet to the configured OpenStreetMap Nominatim service to retrieve geographic information. The option defaults to enabled for local folders and disabled for Synology. Disabling it prevents automatic enrichment during analysis, but **saving or restoring GPS coordinates in the editor still triggers geocoding**, independently of this option. Results are cached in the project and nearby cached positions may be reused.
 
-## Imported and editorial values
+EXIF dates are read in this order: `DateTimeOriginal`, `DateTimeDigitized`, then `DateTime`. Recognized filenames can supply a fallback date; file modification time is not a capture date.
 
-Source metadata and user choices are deliberately separate. An imported place or description remains available as a candidate. The location text and caption shown in the finished album are editorial values that can be corrected without modifying either the source asset or the imported candidate.
+Date preferences fall back to other candidates: EXIF → provider → filename; provider → EXIF → filename; filename → EXIF → provider. GPS can also use the other available candidate.
 
-See [Advanced usage](Advanced-usage) for photo usage states and command-line maintenance.
+The photo editor lets you correct the date or GPS coordinates and restore automatic values. GPS accepts a decimal point or comma, latitude from −90 to 90 and longitude from −180 to 180. Clearing both fields removes the effective coordinates.
+
+## Photo usage
+
+Every active, present photo has one of three usage states:
+
+- **In the album body**: the photo participates in chronological photo pages and is available to templates.
+- **Outside the body, available to templates**: the photo is omitted from ordinary photo pages but remains selectable by album-wide templates such as covers.
+- **Disabled**: the photo is excluded from both the body and template photo pool.
+
+This state is independent from source activation and missing-file status, and is preserved during source refreshes.
+
+For editing location text and captions, see [User guide](User-guide). For maintenance commands, see [Advanced usage](Advanced-usage).

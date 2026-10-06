@@ -1,16 +1,6 @@
 # Fonctions avancées
 
-[English](Advanced-usage) | **Français**
-
-## Utilisation d’une photo
-
-Chaque photo présente et issue d’une source active possède l’un des trois états suivants :
-
-- **Dans le corps de l’album** : la photo participe aux pages photo chronologiques et reste disponible pour les templates.
-- **Hors corps, disponible aux modèles** : la photo est absente des pages photo ordinaires, mais reste sélectionnable par les templates travaillant sur l’ensemble de l’album, notamment les couvertures.
-- **Désactivée** : la photo est exclue du corps et du jeu de photos fourni aux templates.
-
-Cet état est indépendant de l’activation de la source et de l’état de fichier manquant. Il est conservé pendant les actualisations.
+**Français** | [English](Advanced-usage)
 
 ## Modifier la pagination depuis le Plan
 
@@ -20,25 +10,11 @@ L’action **Modifier…** d’une page photo permet de choisir la photo qui com
 
 L’action **Ajouter une page spéciale après…** insère une page spéciale active après une photo ou un séparateur d’année, de mois ou de jour. Les choix intégrés sont la dédicace MSB, la page blanche MSB et la photo pleine page Simplex. Une insertion peut être modifiée, désactivée, réactivée ou supprimée.
 
+Une insertion après une photo termine sa page : les photos suivantes repartent sur une autre page. Plusieurs insertions au même ancrage gardent leur ordre. Une insertion désactivée reste visible dans le Plan sans numéro de page.
+
 Ces directives sont ancrées sur l’identité stable d’une photo ou sur une limite chronologique. Elles survivent donc aux changements de numéros provoqués par les autres réglages. Un ancrage devient dormant lorsque sa source ou sa photo est inactive, absente, désactivée ou hors du corps ; la directive reste enregistrée. Une page insérée incompatible est omise avec un avertissement. Une exception de page photo incompatible conserve sa coupure de page mais utilise le template par défaut jusqu’à sa correction.
 
-## Géométrie et compatibilité des pages
-
-Les formats nommés sont A4, A5 et US Letter, en portrait ou en paysage. Un format personnalisé accepte une largeur et une hauteur de 50 à 2000 mm avec deux décimales ; ces dimensions sont déjà physiques et le sélecteur d’orientation est donc ignoré.
-
-Les templates sont filtrés selon leurs contraintes physiques. Une page spéciale enregistrée qui devient incompatible reste dans le projet, mais elle est exclue du Plan, de l’Aperçu et du PDF jusqu’au retour à une géométrie compatible.
-
-Le placement d’un séparateur peut suivre le flux naturel, imposer une page droite, ou imposer une page droite avec une page gauche blanche. L’option multiple de quatre produit un diagnostic d’impression ; un export PDF partiel peut encore demander confirmation si le nombre de pages sélectionné ne respecte pas cette contrainte.
-
-## Variantes d’export PDF
-
-L’interface peut exporter :
-
-- l’album complet, avec les quatre pages de couverture ;
-- uniquement les quatre pages de couverture ;
-- uniquement le corps intérieur de l’album.
-
-Les résolutions disponibles sont 96, 150, 300 et 600 DPI. Le titre, l’auteur, le sujet et les mots-clés sont enregistrés dans les métadonnées du PDF. Le contenu choisi, la résolution et les métadonnées sont conservés par projet.
+Les paramètres globaux de format, de séparateurs et d’export sont décrits dans [Utilisation](User-guide-fr). Les rôles et limites des pages sont recensés dans [Templates](Templates-fr).
 
 ## Ligne de commande
 

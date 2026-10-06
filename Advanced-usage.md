@@ -1,16 +1,6 @@
 # Advanced usage
 
-**English** | [Français](Advanced-usage-fr)
-
-## Photo usage
-
-Every active, present photo has one of three usage states:
-
-- **In the album body**: the photo participates in chronological photo pages and is available to templates.
-- **Outside the body, available to templates**: the photo is omitted from ordinary photo pages but remains selectable by album-wide templates such as covers.
-- **Disabled**: the photo is excluded from both the body and template photo pool.
-
-This state is independent from source activation and missing-file status, and is preserved during source refreshes.
+[Français](Advanced-usage-fr) | **English**
 
 ## Editing pagination in the Plan
 
@@ -20,25 +10,11 @@ The Plan can add editorial exceptions without storing fragile page numbers.
 
 **Add a special page after…** inserts an enabled body special page after a photo or a year, month or day divider. Built-in choices are the MSB dedication, the MSB blank page and the Simplex full-page photo. Insertions can be edited, disabled, re-enabled or deleted.
 
+An insertion after a photo ends that photo page; subsequent photos start on another page. Multiple insertions at the same anchor keep their order. A disabled insertion remains visible in the Plan without a page number.
+
 These directives are anchored to stable photo identities or chronological boundaries. They therefore survive page-number changes caused by other settings. An anchor becomes dormant when its source or photo is inactive, missing, disabled, or outside the body; the saved directive is retained. An incompatible inserted page is omitted with a warning. An incompatible photo-page override keeps its page boundary but uses the default template until corrected.
 
-## Page geometry and compatibility
-
-Named formats are A4, A5 and US Letter in portrait or landscape. Custom width and height can be set from 50 to 2000 mm with two decimals; custom dimensions are already physical, so the orientation selector is ignored.
-
-Templates are filtered by their physical constraints. A saved special page that becomes incompatible is kept in the project but excluded from the Plan, Preview and PDF until the geometry becomes compatible again.
-
-Divider placement can follow the natural flow, force a right-hand page, or force a right-hand page with a blank facing page. The multiple-of-four option reports a print diagnostic; partial PDF exports can still trigger a confirmation when their selected page count does not meet it.
-
-## PDF variants
-
-The GUI can export:
-
-- the complete album, including four cover pages;
-- the four covers only;
-- the interior album body only.
-
-Available resolutions are 96, 150, 300 and 600 DPI. Title, author, subject and keywords are written as PDF metadata. Content choice, resolution and metadata are saved per project.
+Global page size, divider and export settings are described in the [User guide](User-guide). Page roles and constraints are listed in [Templates](Templates).
 
 ## Command line
 
