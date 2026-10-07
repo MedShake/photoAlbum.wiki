@@ -2,7 +2,7 @@
 
 [Français](Installation-fr) | **English**
 
-Distribution formats are a Debian package for 64-bit Linux and a 64-bit Windows installer. photoAlbum can also be run from the source tree with Python 3.11 or later.
+Distribution formats are a Debian package for 64-bit Linux and a 64-bit Windows installer. Photo Album can also be run from the source tree with Python 3.11 or later.
 
 ## Debian package
 

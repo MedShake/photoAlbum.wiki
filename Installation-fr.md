@@ -2,7 +2,7 @@
 
 **Français** | [English](Installation)
 
-Les formats de distribution sont un paquet Debian pour Linux 64 bits et un installateur Windows 64 bits. photoAlbum peut aussi être exécuté depuis les sources avec Python 3.11 ou plus récent.
+Les formats de distribution sont un paquet Debian pour Linux 64 bits et un installateur Windows 64 bits. Photo Album peut aussi être exécuté depuis les sources avec Python 3.11 ou plus récent.
 
 ## Paquet Debian
 

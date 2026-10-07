@@ -1,8 +1,8 @@
-# Documentation photoAlbum v0.3.0
+# Documentation Photo Album v0.3.0
 
 ## Français
 
-photoAlbum est une application de bureau pour composer des albums chronologiques à partir de photos, corriger leurs dates et lieux, préparer leurs légendes et produire un PDF. Ce wiki est la documentation principale de la v0.3.0.
+Photo Album est une application de bureau pour composer des albums chronologiques à partir de photos, corriger leurs dates et lieux, préparer leurs légendes et produire un PDF. Ce wiki est la documentation principale de la v0.3.0.
 
 | Section | Contenu |
 | --- | --- |
@@ -16,7 +16,7 @@ photoAlbum est une application de bureau pour composer des albums chronologiques
 
 ## English
 
-photoAlbum is a desktop application for composing chronological photo albums, correcting dates and places, preparing captions and producing a PDF. This wiki is the main documentation for v0.3.0.
+Photo Album is a desktop application for composing chronological photo albums, correcting dates and places, preparing captions and producing a PDF. This wiki is the main documentation for v0.3.0.
 
 | Section | Contents |
 | --- | --- |

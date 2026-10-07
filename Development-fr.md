@@ -2,7 +2,7 @@
 
 **Français** | [English](Development)
 
-Cette page décrit les concepts nécessaires pour contribuer à photoAlbum v0.3.0. Le parcours de l’application est dans [Utilisation](User-guide-fr) ; les contrats d’extension sont dans [Créer des packs de templates](Template-packs-fr).
+Cette page décrit les concepts nécessaires pour contribuer à Photo Album v0.3.0. Le parcours de l’application est dans [Utilisation](User-guide-fr) ; les contrats d’extension sont dans [Créer des packs de templates](Template-packs-fr).
 
 ## Frontières du système
 
