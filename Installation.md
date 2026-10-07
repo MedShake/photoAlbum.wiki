@@ -6,7 +6,7 @@ Distribution formats are a Debian package for 64-bit Linux and a 64-bit Windows 
 
 ## Debian package
 
-Download the v0.2.0 package, `photo-album_latest_amd64.deb`, from the [GitHub downloads page](https://github.com/MedShake/photoAlbum/releases), then install it with your usual package installer or:
+Download the v0.3.0 package, `photo-album_latest_amd64.deb`, from the [GitHub downloads page](https://github.com/MedShake/photoAlbum/releases), then install it with your usual package installer or:
 
 ```bash
 sudo apt install ./photo-album_latest_amd64.deb
@@ -24,7 +24,7 @@ The package currently targets the `amd64` architecture.
 
 ## Windows installer
 
-Download the v0.2.0 installer, `PhotoAlbum-latest-Windows-x64-Setup.exe`, from the [GitHub downloads page](https://github.com/MedShake/photoAlbum/releases) and run it. The installer supports English and French, installs the application for 64-bit Windows, and can optionally create a desktop shortcut. Administrator privileges are required by the current installer.
+Download the v0.3.0 installer, `PhotoAlbum-latest-Windows-x64-Setup.exe`, from the [GitHub downloads page](https://github.com/MedShake/photoAlbum/releases) and run it. The installer supports English and French, installs the application for 64-bit Windows, and can optionally create a desktop shortcut. Administrator privileges are required by the current installer.
 
 ## Run from source
 

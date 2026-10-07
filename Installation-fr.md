@@ -6,7 +6,7 @@ Les formats de distribution sont un paquet Debian pour Linux 64 bits et un insta
 
 ## Paquet Debian
 
-Téléchargez le paquet de la v0.2.0, `photo-album_latest_amd64.deb`, depuis la [page des téléchargements GitHub](https://github.com/MedShake/photoAlbum/releases), puis installez-le avec votre gestionnaire de paquets habituel ou avec :
+Téléchargez le paquet de la v0.3.0, `photo-album_latest_amd64.deb`, depuis la [page des téléchargements GitHub](https://github.com/MedShake/photoAlbum/releases), puis installez-le avec votre gestionnaire de paquets habituel ou avec :
 
 ```bash
 sudo apt install ./photo-album_latest_amd64.deb
@@ -24,7 +24,7 @@ Le paquet cible actuellement l’architecture `amd64`.
 
 ## Installateur Windows
 
-Téléchargez l’installateur de la v0.2.0, `PhotoAlbum-latest-Windows-x64-Setup.exe`, depuis la [page des téléchargements GitHub](https://github.com/MedShake/photoAlbum/releases), puis exécutez-le. L’installateur est disponible en français et en anglais, installe l’application pour Windows 64 bits et peut créer un raccourci sur le bureau. La version actuelle de l’installateur demande les droits administrateur.
+Téléchargez l’installateur de la v0.3.0, `PhotoAlbum-latest-Windows-x64-Setup.exe`, depuis la [page des téléchargements GitHub](https://github.com/MedShake/photoAlbum/releases), puis exécutez-le. L’installateur est disponible en français et en anglais, installe l’application pour Windows 64 bits et peut créer un raccourci sur le bureau. La version actuelle de l’installateur demande les droits administrateur.
 
 ## Exécution depuis les sources
 

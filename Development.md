@@ -2,7 +2,7 @@
 
 [Français](Development-fr) | **English**
 
-This page describes the concepts needed to contribute to photoAlbum v0.2.0. The application workflow is in the [User guide](User-guide); extension contracts are in [Creating template packs](Template-packs).
+This page describes the concepts needed to contribute to photoAlbum v0.3.0. The application workflow is in the [User guide](User-guide); extension contracts are in [Creating template packs](Template-packs).
 
 ## System boundaries
 
